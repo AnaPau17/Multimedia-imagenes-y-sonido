@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { Alert } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { playSong, pauseSong, resumeSong, seekSong, setVolume, setUpdateStatus } from '../controllers/songController';
+import { playSong, pauseSong, resumeSong, seekSong, setUpdateStatus } from '../controllers/songController';
 import { initDB } from '../models/database';
 import PlayerView from '../views/PlayerView';
 
 export default function PlayerScreen() {
-  const { id, name, artist } = useLocalSearchParams();
+  const { id, name, artist, image } = useLocalSearchParams();
   const router = useRouter();
 
   const songFiles: Record<string, any> = {
@@ -19,7 +19,6 @@ export default function PlayerScreen() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentPosition, setCurrentPosition] = useState(0);
   const [duration, setDuration] = useState(0);
-  const [volume, setVol] = useState(1);
 
   useEffect(() => {
     initDB();
@@ -62,23 +61,17 @@ export default function PlayerScreen() {
     seekSong(seconds);
   }
 
-  function handleVolume(val: number) {
-    setVol(val);
-    setVolume(val);
-  }
-
   return (
     <PlayerView
       name={name}
       artist={artist}
+      image={image} 
       isPlaying={isPlaying}
-      onBack={() => router.push('./menu')}
+      onBack={() => router.back()} 
       onTogglePlay={togglePlayPause}
       onSeek={handleSeek}
       currentPosition={currentPosition}
       duration={duration}
-      onVolumeChange={handleVolume}
-      volume={volume}
     />
   );
 }

@@ -5,14 +5,13 @@ import Slider from '@react-native-community/slider';
 export default function PlayerView({
   name,
   artist,
+  image,
   isPlaying,
   onBack,
   onTogglePlay,
   onSeek,
-  onVolumeChange,
   currentPosition,
   duration,
-  volume,
 }: any) {
   const formatTime = (seconds: number) => {
     const m = Math.floor(seconds / 60);
@@ -23,10 +22,10 @@ export default function PlayerView({
   return (
     <View style={styles.container}>
       <TouchableOpacity style={styles.backButton} onPress={onBack}>
-        <Text style={{ color: '#fff' }}>⬅ Volver</Text>
+        <Text style={{ color: '#fff', fontSize: 26 }}>⬅ Volver</Text>
       </TouchableOpacity>
 
-      <Image source={require('../../assets/img1.jpg')} style={styles.image} />
+      <Image source={image} style={styles.image} />
 
       <Text style={styles.title}>{name}</Text>
       <Text style={styles.artist}>{artist}</Text>
@@ -56,32 +55,23 @@ export default function PlayerView({
           <Text style={styles.controlBtn}>10s ⏭</Text>
         </TouchableOpacity>
       </View>
-
-      <View style={styles.volumeContainer}>
-        <Text style={{ color: '#fff' }}>Volumen</Text>
-        <Slider
-          style={{ width: '80%' }}
-          minimumValue={0}
-          maximumValue={1}
-          value={volume}
-          minimumTrackTintColor="#1DB954"
-          maximumTrackTintColor="#fff"
-          onValueChange={onVolumeChange}
-        />
-      </View>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#000', alignItems: 'center', paddingTop: 50 },
-  backButton: { position: 'absolute', top: 50, left: 20 },
-  image: { width: 200, height: 200, borderRadius: 20, marginBottom: 20 },
+  container: {
+    flex: 1,
+    backgroundColor: '#000',
+    alignItems: 'center',
+    paddingTop: 120, 
+  },
+  backButton: { position: 'absolute', top: 60, left: 20 },
+  image: { width: 220, height: 220, borderRadius: 20, marginBottom: 20 },
   title: { color: '#fff', fontSize: 28, fontWeight: 'bold' },
   artist: { color: '#ccc', fontSize: 20, marginBottom: 20 },
   progressContainer: { flexDirection: 'row', alignItems: 'center', width: '90%', marginBottom: 20 },
   time: { color: '#fff', width: 40, textAlign: 'center' },
   controls: { flexDirection: 'row', justifyContent: 'space-around', width: '60%', marginBottom: 20 },
   controlBtn: { color: '#1DB954', fontSize: 24 },
-  volumeContainer: { marginTop: 20, alignItems: 'center' },
 });

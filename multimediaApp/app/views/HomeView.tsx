@@ -4,8 +4,8 @@ import { View, Text, Image, Button, StyleSheet } from 'react-native';
 export default function HomeView({ onNavigate }: any) {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Mini Spotify</Text>
-      <Image source={require('../../assets/img1.jpg')} style={styles.image} />
+      <Text style={styles.title}>Mas Bosque Manu</Text>
+      <Image source={require('../../assets/ruta.jpg')} style={styles.image} />
       <Button title="Ir al menú de canciones" onPress={onNavigate} color="#1DB954" />
     </View>
   );

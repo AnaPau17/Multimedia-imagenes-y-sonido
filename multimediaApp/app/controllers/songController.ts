@@ -12,7 +12,7 @@ export async function playSong(file: any, songName: string) {
     currentSound = null;
   }
 
-  if (songName === 'Canción Rota') {
+  if (songName === 'Swoon') {
     await saveTransaction(songName, 'FALLIDA');
     Sentry.captureMessage(`Error al reproducir ${songName}`);
     throw new Error('La canción está rota');
